@@ -1,4 +1,8 @@
-﻿  ▲ Next.js 14.2.15
+# command: npm run build
+# cwd: repository root
+# exit code: 0
+
+  ▲ Next.js 14.2.15
 
    Creating an optimized production build ...
  ✓ Compiled successfully
@@ -33,4 +37,3 @@ Route (app)                              Size     First Load JS
 
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
-
