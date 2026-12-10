@@ -18,6 +18,7 @@
 ## 安装与启动
 
 ```bash
+export NEXT_TELEMETRY_DISABLED=1   # 关闭 Next.js 官方遥测，构建与运行都不外发数据
 npm install
 npm run dev        # 开发模式，默认监听 3000
 npm run build      # 生产构建
