@@ -1,1 +1,3 @@
-﻿EXIT=0
+# command: npx eslint . --ext .ts,.tsx --max-warnings=0
+# cwd: repository root
+# exit code: null

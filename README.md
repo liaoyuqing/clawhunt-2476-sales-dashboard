@@ -148,8 +148,8 @@ Windows PowerShell 用 `$env:SALES_DASHBOARD_SOURCE="api"`、`$env:SALES_API_BAS
 
 | 文件 | 分辨率 | 字节 |
 | --- | --- | --- |
-| `docs/screenshots/dashboard-1366x768.png` | 1366×768 | 105,499 |
-| `docs/screenshots/dashboard-1920x1080.png` | 1920×1080 | 118,542 |
+| `docs/screenshots/dashboard-1366x768.png` | 1366×768 | 105,568 |
+| `docs/screenshots/dashboard-1920x1080.png` | 1920×1080 | 118,612 |
 
 两张图都是本地启动开发服务器后用 Playwright（本机 Chromium）真实渲染截取，页面无 console 报错。
 
