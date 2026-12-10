@@ -1,0 +1,14 @@
+# AC 状态日志（2476 / S3-SALES-053 业务看板首页）
+# 生成方式：主会话在交付机上逐项实跑，命令与退出码见各证据文件
+
+AC1 | 数量为 0 的待办卡片置灰 | 0 计数的卡片灰底、浅灰字、无悬浮阴影，其余卡片正常 | data-zero 仅出现在 task-card-pending_approval 与 task-card-handover_pending；截图可见两张灰卡、五张白卡 | docs/screenshots/dashboard-1366x768.png；tests task-cards.test.tsx::greys out a card whose count is zero and keeps a counted card active
+AC2 | 点击「即将回收」跳转 URL 带 will_recycle_soon=true | href 等于 /sales/leads?will_recycle_soon=true | 断言通过；目标页 resolveLeadFilters 只认字面 true | docs/checks/vitest.log；tests task-cards.test.tsx::routes the recycle-soon card to the filtered lead list
+AC3 | 页面隐藏时停止自动刷新，重新可见后恢复 | 隐藏期间 data-refresh-count 不增长且 data-paused=true；恢复后计数 +1 且 data-paused=false | 隐藏 120ms 计数不变；恢复一次刷新后 +1 | docs/checks/vitest.log；tests dashboard-view.test.tsx::pauses the timer while the page is hidden and resumes when it is visible again
+AC4 | 1366×768 截图中前两行完整可见 | metrics 行底边 <= 视口高度 | task row bottom=263、metrics row bottom=403、third row top=403、cards=7、two rows visible=true、console errors=none | docs/checks/shots.log；docs/screenshots/dashboard-1366x768.png
+
+补充检查项 | 期望 | 实测 | 证据
+typecheck | tsc --noEmit 退出码 0 | 0 | docs/checks/typecheck.log
+lint | 0 error 0 warning | 0 | docs/checks/eslint.log
+unit tests | 5 文件 15 用例全通过 | Test Files 5 passed (5), Tests 15 passed (15) | docs/checks/vitest.log
+build | next build 退出码 0 | 0 | docs/checks/build.log
+screenshots | 两尺寸各一张，控制台无错误 | 1366x768 105568 bytes、1920x1080 118612 bytes，均 console errors=none | docs/checks/shots.log
