@@ -5,7 +5,8 @@
 ## 技术栈
 
 - Next.js 14（App Router）+ React 18 + TypeScript 5.7
-- Tailwind CSS 3.4（无 UI 框架依赖，页面样式全部在仓库内）
+- **TDesign React 1.19.0**（待办卡片、指标卡片、快捷操作、抽屉/弹窗、时间线、状态标签与列表表格均用 TDesign 组件；`next.config.mjs` 里 `transpilePackages: ["tdesign-react"]` 让服务端与客户端共用同一份 React 运行时）
+- Tailwind CSS 3.4（仅做栅格与间距等布局辅助，不引入任何外部 CDN 资源）
 - Vitest 2 + Testing Library（jsdom）做组件测试
 - Playwright 仅用于本地截图，运行时不加载任何第三方脚本
 

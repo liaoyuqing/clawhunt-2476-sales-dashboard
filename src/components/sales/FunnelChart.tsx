@@ -1,3 +1,6 @@
+"use client";
+
+import { Card } from "tdesign-react";
 import { NavLink } from "@/components/ui/NavLink";
 import { SectionHeading } from "./SectionHeading";
 import { formatCount } from "@/lib/format";
@@ -7,11 +10,23 @@ interface FunnelChartProps {
   stages: FunnelStage[];
 }
 
+const BODY_STYLE = {
+  flex: 1,
+  display: "flex",
+  flexDirection: "column",
+  padding: "12px 16px 14px",
+} as const;
+
 export function FunnelChart({ stages }: FunnelChartProps) {
   const max = stages.reduce((acc, stage) => Math.max(acc, stage.count), 0) || 1;
 
   return (
-    <section className="card flex h-full min-h-[300px] flex-col p-4" aria-label="线索漏斗">
+    <section aria-label="线索漏斗" className="h-full">
+      <Card
+        bordered
+        className="flex h-full min-h-[300px] flex-col rounded-xl shadow-card"
+        bodyStyle={{ ...BODY_STYLE }}
+      >
       <SectionHeading
         title="线索漏斗"
         meta="当前阶段数量"
@@ -22,7 +37,7 @@ export function FunnelChart({ stages }: FunnelChartProps) {
         }
       />
 
-      <ul className="mt-1 flex flex-1 flex-col justify-between gap-1">
+      <ul className="mt-2 flex flex-1 flex-col justify-between gap-1">
         {stages.map((stage) => {
           const width = Math.max(6, Math.round((stage.count / max) * 100));
           return (
@@ -48,7 +63,7 @@ export function FunnelChart({ stages }: FunnelChartProps) {
           );
         })}
       </ul>
+      </Card>
     </section>
   );
 }
-

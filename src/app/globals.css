@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* TDesign 主题变量：与站内 brand 色板保持一致，组件默认青蓝改为品牌蓝。 */
+:root {
+  --td-brand-color: #2752c0;
+  --td-brand-color-hover: #1f429c;
+  --td-brand-color-active: #1a3780;
+  --td-brand-color-focus: #dbe7ff;
+  --td-brand-color-light: #eef4ff;
+  --td-brand-color-light-hover: #dbe7ff;
+  --td-radius-default: 10px;
+  --td-font-family: var(--font-sans), "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
 @layer base {
   :root {
     --font-sans: "Inter", "Helvetica Neue", Arial;

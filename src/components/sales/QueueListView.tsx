@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { Card, Table, Tag } from "tdesign-react";
 import { NavLink } from "@/components/ui/NavLink";
 
 export interface QueueFilter {
@@ -30,6 +33,12 @@ export function QueueListView({
   rows,
   emptyText,
 }: QueueListViewProps) {
+  const tableColumns = columns.map((columnTitle, index) => ({
+    colKey: "column-" + index,
+    title: columnTitle,
+    cell: ({ row }: { row: QueueRow }) => row.cells[index] ?? null,
+  }));
+
   return (
     <main className="mx-auto w-full max-w-[1680px] px-6 pb-8 pt-5">
       <div className="flex items-end justify-between gap-4">
@@ -46,16 +55,14 @@ export function QueueListView({
       <div className="mt-3 flex min-h-[26px] flex-wrap items-center gap-2">
         <span className="text-[11px] text-slate-400">已应用筛选</span>
         {filters.length === 0 ? (
-          <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] text-slate-500">全部记录</span>
+          <Tag variant="light" theme="default" size="small">全部记录</Tag>
         ) : (
           <>
             {filters.map((filter) => (
-              <span
-                key={filter.label + filter.value}
-                data-testid="active-filter"
-                className="rounded-full border border-brand-500/25 bg-brand-50 px-2.5 py-1 text-[11px] text-brand-700"
-              >
-                {filter.label}：{filter.value}
+              <span key={filter.label + filter.value} data-testid="active-filter">
+                <Tag variant="light" theme="primary" size="small">
+                  {filter.label}：{filter.value}
+                </Tag>
               </span>
             ))}
             <NavLink href={basePath} className="text-[11px] text-slate-500 hover:text-brand-700 focus-ring">
@@ -65,44 +72,16 @@ export function QueueListView({
         )}
       </div>
 
-      <div className="card mt-2 overflow-hidden">
-        <table className="w-full border-collapse text-left">
-          <thead>
-            <tr className="border-b border-slate-200 bg-slate-50/70">
-              {columns.map((column) => (
-                <th
-                  key={column}
-                  scope="col"
-                  className="px-4 py-2.5 text-[11.5px] font-medium text-slate-500"
-                >
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {rows.length === 0 ? (
-              <tr>
-                <td colSpan={columns.length} className="px-4 py-12 text-center text-[12.5px] text-slate-400">
-                  {emptyText}
-                </td>
-              </tr>
-            ) : (
-              rows.map((row) => (
-                <tr key={row.id} className="hover:bg-slate-50/60">
-                  {row.cells.map((cell, index) => (
-                    <td key={index} className="px-4 py-3 text-[12.5px] text-ink-800">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      <Card bordered className="mt-2 overflow-hidden rounded-xl shadow-card" bodyStyle={{ padding: 0 }}>
+        <Table
+          rowKey="id"
+          hover
+          columns={tableColumns}
+          data={rows}
+          empty={<p className="py-12 text-center text-[12.5px] text-slate-400">{emptyText}</p>}
+        />
+      </Card>
       <p className="mt-3 text-[11px] text-slate-400">共 {rows.length} 条记录</p>
     </main>
   );
 }
-

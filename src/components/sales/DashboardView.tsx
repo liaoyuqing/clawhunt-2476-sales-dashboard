@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Col, Row } from "tdesign-react";
 import { FunnelChart } from "./FunnelChart";
 import { MetricCardRow } from "./MetricCardRow";
 import { QuickActions } from "./QuickActions";
@@ -168,10 +169,14 @@ export function DashboardView({
         <MetricCardRow metrics={payload.metrics} />
       </section>
 
-      <section className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <FunnelChart stages={payload.funnel} />
-        <VisitTimeline visits={payload.visits_today} />
-      </section>
+      <Row gutter={[16, 16]} className="mt-4">
+        <Col xs={12} md={8} lg={8} xl={8}>
+          <FunnelChart stages={payload.funnel} />
+        </Col>
+        <Col xs={12} md={4} lg={4} xl={4}>
+          <VisitTimeline visits={payload.visits_today} />
+        </Col>
+      </Row>
     </main>
   );
 }

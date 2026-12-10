@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Button } from "tdesign-react";
 import { Drawer } from "@/components/ui/Drawer";
 import { Modal } from "@/components/ui/Modal";
 import type { LeadOption } from "@/lib/types";
@@ -57,28 +58,16 @@ export function QuickActions({ leadOptions }: QuickActionsProps) {
   return (
     <div className="flex items-center gap-2">
       <span className="text-[11px] text-slate-400">快捷操作</span>
-      <button
-        type="button"
-        onClick={() => setPanel("create-lead")}
-        className="rounded-lg bg-brand-600 px-3 py-[7px] text-[12.5px] font-medium text-white shadow-sm transition hover:bg-brand-700 focus-ring"
-      >
+      <Button theme="primary" size="small" onClick={() => setPanel("create-lead")}>
         <span aria-hidden="true" className="mr-1">+</span>
         新建线索
-      </button>
-      <button
-        type="button"
-        onClick={() => setPanel("pick-lead")}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-[7px] text-[12.5px] font-medium text-ink-800 transition hover:border-brand-500/50 hover:text-brand-700 focus-ring"
-      >
+      </Button>
+      <Button theme="default" variant="outline" size="small" onClick={() => setPanel("pick-lead")}>
         写跟进
-      </button>
-      <button
-        type="button"
-        onClick={() => setPanel("book-visit")}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-[7px] text-[12.5px] font-medium text-ink-800 transition hover:border-brand-500/50 hover:text-brand-700 focus-ring"
-      >
+      </Button>
+      <Button theme="default" variant="outline" size="small" onClick={() => setPanel("book-visit")}>
         预约参观
-      </button>
+      </Button>
 
       <Modal
         open={panel === "pick-lead"}
@@ -130,20 +119,12 @@ export function QuickActions({ leadOptions }: QuickActionsProps) {
         onClose={closePanel}
         footer={
           <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={closePanel}
-              className="rounded-lg border border-slate-300 px-3 py-[7px] text-[12.5px] text-slate-600 hover:bg-slate-50 focus-ring"
-            >
+            <Button theme="default" variant="outline" onClick={closePanel}>
               取消
-            </button>
-            <button
-              type="submit"
-              form="follow-up-form"
-              className="rounded-lg bg-brand-600 px-3 py-[7px] text-[12.5px] font-medium text-white hover:bg-brand-700 focus-ring"
-            >
+            </Button>
+            <Button theme="primary" type="submit" form="follow-up-form">
               保存跟进
-            </button>
+            </Button>
           </div>
         }
       >
@@ -198,20 +179,12 @@ export function QuickActions({ leadOptions }: QuickActionsProps) {
         onClose={closePanel}
         footer={
           <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={closePanel}
-              className="rounded-lg border border-slate-300 px-3 py-[7px] text-[12.5px] text-slate-600 hover:bg-slate-50 focus-ring"
-            >
+            <Button theme="default" variant="outline" onClick={closePanel}>
               取消
-            </button>
-            <button
-              type="submit"
-              form="create-lead-form"
-              className="rounded-lg bg-brand-600 px-3 py-[7px] text-[12.5px] font-medium text-white hover:bg-brand-700 focus-ring"
-            >
+            </Button>
+            <Button theme="primary" type="submit" form="create-lead-form">
               创建线索
-            </button>
+            </Button>
           </div>
         }
       >
@@ -275,20 +248,12 @@ export function QuickActions({ leadOptions }: QuickActionsProps) {
         onClose={closePanel}
         footer={
           <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={closePanel}
-              className="rounded-lg border border-slate-300 px-3 py-[7px] text-[12.5px] text-slate-600 hover:bg-slate-50 focus-ring"
-            >
+            <Button theme="default" variant="outline" onClick={closePanel}>
               取消
-            </button>
-            <button
-              type="submit"
-              form="book-visit-form"
-              className="rounded-lg bg-brand-600 px-3 py-[7px] text-[12.5px] font-medium text-white hover:bg-brand-700 focus-ring"
-            >
+            </Button>
+            <Button theme="primary" type="submit" form="book-visit-form">
               确认预约
-            </button>
+            </Button>
           </div>
         }
       >

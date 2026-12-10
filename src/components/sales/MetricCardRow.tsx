@@ -1,9 +1,20 @@
+"use client";
+
+import { Card, Col, Row } from "tdesign-react";
 import { formatCentsYuan, formatCount } from "@/lib/format";
 import type { DashboardMetrics } from "@/lib/types";
 
 interface MetricCardRowProps {
   metrics: DashboardMetrics;
 }
+
+const BODY_STYLE = {
+  height: "96px",
+  padding: "10px 16px",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "space-between",
+} as const;
 
 export function MetricCardRow({ metrics }: MetricCardRowProps) {
   const cards = [
@@ -21,29 +32,28 @@ export function MetricCardRow({ metrics }: MetricCardRowProps) {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-3" data-testid="metric-grid">
+    <Row gutter={[12, 12]} data-testid="metric-grid">
       {cards.map((card) => (
-        <div
-          key={card.key}
-          data-testid={"metric-card-" + card.key}
-          className="card flex h-[96px] flex-col justify-between px-4 py-3"
-        >
-          <div className="flex items-center gap-2">
-            <span className="text-[12.5px] font-medium text-ink-800">{card.label}</span>
-            {card.badge ? (
-              <span className="rounded-full border border-brand-500/25 bg-brand-50 px-2 py-[1px] text-[10.5px] font-medium text-brand-700">
-                {card.badge}
-              </span>
-            ) : null}
+        <Col key={card.key} xs={12} sm={12} md={6} lg={3} xl={3}>
+          <div data-testid={"metric-card-" + card.key} className="h-[96px]">
+            <Card bordered className="h-[96px] rounded-xl shadow-card" bodyStyle={{ ...BODY_STYLE }}>
+              <div className="flex items-center gap-2">
+                <span className="text-[12.5px] font-medium text-ink-800">{card.label}</span>
+                {card.badge ? (
+                  <span className="rounded-full border border-brand-500/25 bg-brand-50 px-2 py-[1px] text-[10.5px] font-medium text-brand-700">
+                    {card.badge}
+                  </span>
+                ) : null}
+              </div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-[26px] font-semibold leading-none tabular-nums text-ink-900">{card.value}</span>
+                {card.unit ? <span className="text-[11px] text-slate-400">{card.unit}</span> : null}
+              </div>
+              <p className="truncate text-[11px] text-slate-500">{card.note}</p>
+            </Card>
           </div>
-          <div className="flex items-baseline gap-1">
-            <span className="text-[26px] font-semibold leading-none tabular-nums text-ink-900">{card.value}</span>
-            {card.unit ? <span className="text-[11px] text-slate-400">{card.unit}</span> : null}
-          </div>
-          <p className="truncate text-[11px] text-slate-500">{card.note}</p>
-        </div>
+        </Col>
       ))}
-    </div>
+    </Row>
   );
 }
-
