@@ -1,0 +1,83 @@
+import { NavLink } from "@/components/ui/NavLink";
+import { TASK_CARDS } from "@/lib/task-cards";
+import type { TaskKey } from "@/lib/types";
+
+const ACCENT: Record<TaskKey, string> = {
+  follow_up_today: "bg-brand-500",
+  will_recycle_soon: "bg-rose-500",
+  stage_overdue: "bg-amber-500",
+  visits_today: "bg-teal-500",
+  pending_approval: "bg-violet-500",
+  contract_expiring: "bg-orange-500",
+  handover_pending: "bg-slate-400",
+};
+
+interface TaskCardGridProps {
+  counts: Record<TaskKey, number>;
+}
+
+export function TaskCardGrid({ counts }: TaskCardGridProps) {
+  return (
+    <div className="grid grid-cols-7 gap-3" data-testid="task-grid">
+      {TASK_CARDS.map((card) => {
+        const count = counts[card.key] ?? 0;
+        const isZero = count === 0;
+        return (
+          <NavLink
+            key={card.key}
+            href={card.href}
+            data-testid={"task-card-" + card.key}
+            data-zero={isZero ? "true" : "false"}
+            aria-label={card.label + "，" + count + " 条"}
+            className={
+              isZero
+                ? "task-card-zero group flex h-[96px] flex-col justify-between rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-3 transition hover:bg-slate-100 focus-ring"
+                : "group flex h-[96px] flex-col justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-3 shadow-card transition hover:-translate-y-px hover:border-brand-500/40 hover:shadow-lg focus-ring"
+            }
+          >
+            <span className="flex items-center justify-between gap-1">
+              <span
+                className={
+                  "flex items-center gap-1.5 text-[12.5px] font-medium " +
+                  (isZero ? "text-slate-400" : "text-ink-800")
+                }
+              >
+                <span
+                  aria-hidden="true"
+                  className={"h-1.5 w-1.5 rounded-full " + (isZero ? "bg-slate-300" : ACCENT[card.key])}
+                />
+                {card.label}
+              </span>
+              <span
+                aria-hidden="true"
+                className={
+                  "text-[13px] leading-none " +
+                  (isZero ? "text-slate-300" : "text-slate-300 group-hover:text-brand-500")
+                }
+              >
+                ›
+              </span>
+            </span>
+
+            <span className="flex items-baseline gap-1">
+              <span
+                className={
+                  "text-[28px] font-semibold leading-none tabular-nums " +
+                  (isZero ? "text-slate-400" : "text-ink-900")
+                }
+              >
+                {count}
+              </span>
+              <span className="text-[11px] text-slate-400">条</span>
+            </span>
+
+            <span className={"block truncate text-[11px] " + (isZero ? "text-slate-400" : "text-slate-500")}>
+              {isZero ? "暂无待办" : card.hint}
+            </span>
+          </NavLink>
+        );
+      })}
+    </div>
+  );
+}
+

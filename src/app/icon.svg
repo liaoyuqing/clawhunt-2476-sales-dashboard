@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="会员空间平台">
+  <rect width="64" height="64" rx="14" fill="#0f1b2d" />
+  <path d="M18 42V22h28v20" fill="none" stroke="#3163d6" stroke-width="4" stroke-linejoin="round" />
+  <path d="M18 30h28" stroke="#eef4ff" stroke-width="4" />
+</svg>
+
