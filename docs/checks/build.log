@@ -2,6 +2,9 @@
 # cwd: repository root
 # exit code: 0
 
+> sales-dashboard-hub@0.1.0 build
+> next build
+
   ▲ Next.js 14.2.15
 
    Creating an optimized production build ...

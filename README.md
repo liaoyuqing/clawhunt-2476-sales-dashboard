@@ -121,6 +121,10 @@ Windows PowerShell 用 `$env:SALES_DASHBOARD_SOURCE="api"`、`$env:SALES_API_BAS
 
 列表页目前由 `src/lib/mock/queues-mock.ts` 提供行数据，后续接入线索、审批、合同、交接的业务接口时替换这一个文件即可，页面结构不用改。
 
+## 上游地址护栏
+
+本仓库的服务端转发只允许内网目标：`src/lib/upstream-guard.ts` 的 `assertPrivateUpstream` 校验 `SALES_API_BASE_URL`，仅接受 RFC1918（10/8、172.16/12、192.168/16）、回环（127/8、::1、localhost）与 `.internal` / `.local` 内网域名；公网 IP、公网域名、非 http(s) 协议一律拒绝，此时路由不发起任何外呼，直接回退仓库内 mock 并把 `meta.degraded` 置为 `true`。因此即使部署时环境变量被误配成公网地址，也不会把数据发到外部。
+
 ## 自动刷新与页面可见性
 
 - 每 5 分钟拉取一次 `/api/sales/dashboard?scope=self`，成功后只更新数据区，不打断当前操作。
@@ -156,7 +160,7 @@ Windows PowerShell 用 `$env:SALES_DASHBOARD_SOURCE="api"`、`$env:SALES_API_BAS
 
 ## 测试
 
-`npm run test` 共 5 个测试文件、15 条用例：
+`npm run test` 共 7 个测试文件、23 条用例：
 
 | 文件 | 用例 |
 | --- | --- |
@@ -165,6 +169,8 @@ Windows PowerShell 用 `$env:SALES_DASHBOARD_SOURCE="api"`、`$env:SALES_API_BAS
 | `src/components/sales/__tests__/funnel-chart.test.tsx` | 条形宽度按最大值等比；点击阶段跳转看板并带 `stage` 锚点 |
 | `src/components/sales/__tests__/quick-actions.test.tsx` | 写跟进先弹线索选择再打开抽屉；预约参观抽屉提交后提示 |
 | `src/lib/__tests__/lead-filters.test.ts` | 筛选参数解析、非法值忽略、多条件组合与行过滤 |
+| `src/lib/__tests__/upstream-guard.test.ts` | 内网地址白名单：接受 RFC1918/回环/`.internal`，拒绝公网 IP、公网域名、区间外 172 地址与非 http(s) 协议 |
+| `src/lib/__tests__/dashboard-service.test.ts` | 上游为公网时零外呼并回退 mock；上游为内网时才转发 |
 
 ## 验收标准对照
 

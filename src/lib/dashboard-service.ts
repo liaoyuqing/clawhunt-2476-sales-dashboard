@@ -1,5 +1,6 @@
 import { createMockDashboard } from "./mock/dashboard-mock";
 import type { DashboardPayload } from "./types";
+import { assertPrivateUpstream } from "./upstream-guard";
 
 const UPSTREAM_TIMEOUT_MS = 5000;
 
@@ -31,12 +32,20 @@ export async function getDashboardPayload(scope: "self" | "team" = "self"): Prom
     return withMeta(createMockDashboard(scope), { source: "mock", degraded: true });
   }
 
+  let upstreamBase: URL;
+  try {
+    upstreamBase = assertPrivateUpstream(baseUrl);
+  } catch {
+    // Public or malformed upstream: refuse to forward and stay on the local mock.
+    return withMeta(createMockDashboard(scope), { source: "mock", degraded: true });
+  }
+
   try {
     const headers: Record<string, string> = { accept: "application/json" };
     const apiToken = process.env.SALES_API_TOKEN;
     if (apiToken) headers["x-api-key"] = apiToken;
 
-    const response = await fetch(baseUrl + "/api/sales/dashboard?scope=" + scope, {
+    const response = await fetch(upstreamBase.toString().replace(/\/+$/, "") + "/api/sales/dashboard?scope=" + scope, {
       headers,
       cache: "no-store",
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),

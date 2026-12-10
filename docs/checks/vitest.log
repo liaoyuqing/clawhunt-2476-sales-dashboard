@@ -4,19 +4,20 @@
 
 RUN  v2.1.8 E:/AI接单/Clawhunt-4/delivery/work/2476/repo
 
- ✓ src/lib/__tests__/lead-filters.test.ts (5 tests) 8ms
- ✓ src/components/sales/__tests__/task-cards.test.tsx (3 tests) 241ms
- ✓ src/components/sales/__tests__/funnel-chart.test.tsx (2 tests) 260ms
- ✓ src/components/sales/__tests__/dashboard-view.test.tsx (3 tests) 520ms
-   ✓ DashboardView > renders the to-do row, the monthly metrics and the third row 312ms
- ✓ src/components/sales/__tests__/quick-actions.test.tsx (2 tests) 1076ms
-   ✓ QuickActions > asks for a lead first and then opens the follow-up drawer 484ms
-   ✓ QuickActions > books a visit from the quick action and confirms in place 589ms
+ ✓ src/lib/__tests__/upstream-guard.test.ts (6 tests) 12ms
+ ✓ src/lib/__tests__/lead-filters.test.ts (5 tests) 9ms
+ ✓ src/lib/__tests__/dashboard-service.test.ts (2 tests) 21ms
+ ✓ src/components/sales/__tests__/task-cards.test.tsx (3 tests) 218ms
+ ✓ src/components/sales/__tests__/funnel-chart.test.tsx (2 tests) 219ms
+ ✓ src/components/sales/__tests__/dashboard-view.test.tsx (3 tests) 496ms
+ ✓ src/components/sales/__tests__/quick-actions.test.tsx (2 tests) 953ms
+   ✓ QuickActions > asks for a lead first and then opens the follow-up drawer 413ms
+   ✓ QuickActions > books a visit from the quick action and confirms in place 538ms
 
- Test Files  5 passed (5)
-      Tests  15 passed (15)
-   Start at  13:10:53
-   Duration  44.66s (transform 15.10s, setup 2.01s, collect 127.46s, tests 2.10s, environment 7.33s, prepare 2.62s)
+ Test Files  7 passed (7)
+      Tests  23 passed (23)
+   Start at  13:34:25
+   Duration  30.68s (transform 10.49s, setup 2.27s, collect 82.09s, tests 1.93s, environment 10.82s, prepare 2.20s)
 
 [stderr]
 [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
