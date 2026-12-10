@@ -5,3 +5,32 @@
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/12) ...
+   Generating static pages (3/12) 
+   Generating static pages (6/12) 
+   Generating static pages (9/12) 
+ ✓ Generating static pages (12/12)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    138 B          87.4 kB
+├ ○ /_not-found                          873 B          88.1 kB
+├ ƒ /api/sales/dashboard                 0 B                0 B
+├ ○ /icon.svg                            0 B                0 B
+├ ƒ /sales                               13 kB           150 kB
+├ ○ /sales/approvals                     1.26 kB         243 kB
+├ ƒ /sales/contracts                     1.26 kB         243 kB
+├ ƒ /sales/funnel                        549 B          94.6 kB
+├ ○ /sales/handovers                     1.26 kB         243 kB
+├ ƒ /sales/leads                         1.26 kB         243 kB
+├ ƒ /sales/visits                        1.44 kB         244 kB
+└ ƒ /sales/visits/[visitId]              642 B           118 kB
++ First Load JS shared by all            87.2 kB
+  ├ chunks/117-ac6b7e865cf3acc1.js       31.6 kB
+  ├ chunks/fd9d1056-5a1967aa767d9a0f.js  53.6 kB
+  └ other shared chunks (total)          2.02 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
